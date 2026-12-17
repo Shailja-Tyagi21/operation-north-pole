@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="phone">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1d2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Operation North Pole</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <div id="app">
+    <header class="ptop">
+      <div class="me" id="me"><span>🎄 Operation North Pole</span></div>
+      <span class="sp" id="sp"></span>
+      <span class="dot" id="dot" title="Connection"></span>
+    </header>
+    <main id="screen"></main>
+    <div class="ctrlbar hidden" id="ctrlbar"></div>
+  </div>
+  <div id="paused" class="overlay hidden">
+    <div>
+      <div class="big-emoji">⏸️</div>
+      <h2>Paused</h2>
+      <p class="muted">Grab a mince pie. We’ll be right back!</p>
+      <button class="btn primary big hidden" id="resume-btn" type="button">▶ Resume</button>
+    </div>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

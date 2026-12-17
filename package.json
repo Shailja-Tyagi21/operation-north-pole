@@ -1,0 +1,16 @@
+{
+  "name": "operation-north-pole",
+  "version": "1.0.0",
+  "description": "A cooperative Christmas party game for a team of ~10 players: everyone plays on their phone, the action happens on one big screen.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "bots": "node bots.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
