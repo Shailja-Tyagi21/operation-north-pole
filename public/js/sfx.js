@@ -96,6 +96,36 @@
     resume: (t) => tone(NOTE.C5, t, 0.3, { type: 'triangle', gain: 0.08 }),
   };
 
+  // Slow, soft background loop: the "Jingle Bells" chorus, scheduled a little ahead of time.
+  const CHORUS_A = [['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 4]];
+  const CHORUS = [
+    ...CHORUS_A,
+    ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', 0.5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5], ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2],
+    ...CHORUS_A,
+    ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', 0.5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5], ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4],
+    [null, 4],
+  ];
+  const MUSIC_BEAT = 0.38;
+  let musicTimer = null;
+  let musicNext = 0;
+  let musicIdx = 0;
+
+  function musicTick() {
+    if (!ctx || ctx.state !== 'running' || !SFX.enabled) { musicNext = 0; return; }
+    if (musicNext < ctx.currentTime) musicNext = ctx.currentTime + 0.1;
+    while (musicNext < ctx.currentTime + 1.5) {
+      const [n, len] = CHORUS[musicIdx];
+      if (n) bell(NOTE[n], musicNext, Math.max(0.8, len * MUSIC_BEAT * 1.6), 0.05);
+      musicNext += len * MUSIC_BEAT;
+      musicIdx = (musicIdx + 1) % CHORUS.length;
+    }
+  }
+
+  /** Call once on the big screen: the loop starts as soon as the browser allows audio. */
+  SFX.startMusic = function startMusic() {
+    if (!musicTimer) musicTimer = setInterval(musicTick, 400);
+  };
+
   SFX.play = function play(name) {
     if (!SFX.enabled || !ctx || ctx.state !== 'running') return;
     const fn = SOUNDS[name];

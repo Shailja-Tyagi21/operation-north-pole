@@ -36,6 +36,7 @@
     (ok) => $('conn').classList.toggle('off', !ok),
   );
 
+  SFX.startMusic();
   document.addEventListener('pointerdown', () => SFX.unlock());
   NP.onSecond((s) => {
     if (S && S.phase === 'round' && !S.paused && s > 0 && s <= 5) SFX.play('tick');
